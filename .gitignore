@@ -1,0 +1,6 @@
+gpui-kit.d.ts
+jsconfig.json
+*.error
+__pycache__/
+# demo mode switch: only demo/demo.json is tracked
+/demo.json

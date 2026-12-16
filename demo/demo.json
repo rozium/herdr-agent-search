@@ -1,0 +1,20 @@
+{
+  "agents": [
+    { "address": "t4", "name": "Migrate auth to OAuth 2.1", "space_name": "api-gateway", "tab_name": "auth", "status": "blocked", "minutes": 2 },
+    { "address": "t7", "name": "Fix flaky checkout e2e test", "space_name": "storefront", "tab_name": "tests", "status": "done", "minutes": 6 },
+    { "address": "devbox/t2", "name": "Benchmark Postgres indexes", "space_name": "devbox", "tab_name": "db", "status": "done", "minutes": 21 },
+    { "address": "t9", "name": "Add rate limiting middleware", "space_name": "api-gateway", "tab_name": "limits", "status": "working", "minutes": 1 },
+    { "address": "t3", "name": "Write release notes v2.4", "space_name": "docs", "tab_name": "1", "status": "working", "minutes": 4 },
+    { "address": "t5", "name": "Refactor cart state to Zustand", "space_name": "storefront", "tab_name": "cart", "status": "idle", "minutes": 48 },
+    { "address": "t6", "name": "Dockerfile multi-stage build", "space_name": "infra", "tab_name": "images", "status": "idle", "minutes": 95 },
+    { "address": "devbox/t5", "name": "Rust CLI argument parsing", "space_name": "devbox", "tab_name": "cli", "status": "idle", "minutes": 260 },
+    { "address": "t8", "name": "Dark mode for settings page", "space_name": "storefront", "tab_name": "ui", "status": "idle", "minutes": 1500 }
+  ],
+  "hits": [
+    { "address": "t9", "count": 14, "snippets": [{ "role": "claude", "minutes": 1, "text": "I added a token-bucket rate limit of 100 requests per minute per API key, with a Retry-After header on 429 responses." }] },
+    { "address": "t4", "count": 3, "snippets": [{ "role": "you", "minutes": 9, "text": "should the token endpoint share the same rate limit as the rest of the API, or get its own stricter one?" }] },
+    { "address": "devbox/t2", "count": 2, "snippets": [{ "role": "result", "minutes": 23, "text": "pgbench: connection pool hit its rate limit at 1,800 tps; p95 latency 41 ms with the new composite index on (user_id, created_at)" }] },
+    { "address": "t3", "count": 1, "snippets": [{ "role": "tool", "minutes": 30, "text": "Edit: CHANGELOG.md - Added: configurable rate limit per API key (see docs/limits.md)" }] },
+    { "address": "t6", "count": 1, "snippets": [{ "role": "claude", "minutes": 97, "text": "The registry pull failed because Docker Hub applied its anonymous rate limit; logging in or using a mirror fixes it." }] }
+  ]
+}
