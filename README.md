@@ -19,8 +19,8 @@ to jump to that agent.
   *Unread* (finished while you weren't looking), *Working* and *Idle*, newest first.
 - **Filters agents by name,** tab and space as you type.
 - **Searches transcripts.** From two characters on, it searches the full
-  conversation of every Claude Code agent: your prompts, Claude's replies, tool
-  calls and tool output. Each hit shows who said it, a snippet with the match
+  conversation of every **Claude Code**, **Codex** and **OpenCode** agent: your
+  prompts, the agent's replies, tool calls and tool output. Each hit shows who said it, a snippet with the match
   highlighted, how many times it matched and how long ago.
 - **Covers every machine.** Agents on machines connected to Herdr
   (`remote/t6`) are searched on that machine, through herdr-core.
@@ -29,14 +29,19 @@ to jump to that agent.
 
 ## Why transcripts and not the terminal
 
-Claude Code redraws its own screen, so the terminal's scrollback only keeps
-the last screenful. The full conversation is on disk, so `search.py` finds it:
+Coding agents redraw their own screen, so the terminal's scrollback only keeps
+the last screenful. The full conversation is on disk, so `search.py` finds it.
+`hc get <terminal> --json` says which program runs in the terminal, its pid,
+its folder and when the terminal started; each agent has an adapter from there:
 
-```
-hc get <terminal> --json             -> foreground claude process pid
-~/.claude/sessions/<pid>.json        -> sessionId
-~/.claude/projects/*/<sessionId>.jsonl -> transcript
-```
+| Agent | Where the conversation is | How the terminal is matched |
+| --- | --- | --- |
+| Claude Code | `~/.claude/projects/*/<sessionId>.jsonl` | Exact: `~/.claude/sessions/<pid>.json` names the session of that process. |
+| Codex | `~/.codex/sessions/**/rollout-*.jsonl` | Best match: the newest thread in `~/.codex/state_*.sqlite` with the terminal's folder, updated since the terminal started. |
+| OpenCode | `~/.local/share/opencode/opencode.db` | Best match: the newest session in that folder, updated since the terminal started. |
+
+Adding another agent is one function in `search.py` that turns a terminal into
+`(role, text, time)` items.
 
 When [ripgrep](https://github.com/BurntSushi/ripgrep) is installed it prefilters
 the transcript, so even transcripts of a few hundred MB search in about a second.
@@ -81,14 +86,17 @@ This is how the screenshots were taken, without showing real work.
 | File | What |
 | --- | --- |
 | `main.js` | The popup (gpui-kit). |
-| `search.py` | Maps terminals to transcripts and searches them; prints JSON. Runs standalone: `python search.py "rate limit"`. |
+| `search.py` | Maps terminals to transcripts (one adapter per agent) and searches them; prints JSON. Runs standalone: `python search.py "rate limit"`. |
 | `mod.json` | Opens as a popup at the top; adds the palette entry. |
 | `demo/demo.json` | Sample data for demo mode. |
 
 ## Limits
 
-- Only Claude Code transcripts are searched. Other agents and plain shells are
-  matched by name only.
+- Claude Code, Codex and OpenCode transcripts are searched. Other agents and
+  plain shells are matched by name only.
+- Codex and OpenCode are matched by folder and time. Two of them started in the
+  same folder can show each other's conversation, and an old session resumed in
+  a new terminal is found once it gets a new message.
 - Enter takes you to the agent, not to the message inside its scrollback.
 
 ## License

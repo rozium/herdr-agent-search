@@ -1,8 +1,8 @@
 // Ctrl+K, like Slack's quick switcher. Opens on what needs you: agents waiting
 // on you, then unread ones (finished while you weren't looking), then working
-// and idle. Type to filter agents by name, and to search every Claude Code
-// agent's transcript for the text (search.py). ↑/↓ and Enter jump to the
-// agent, Esc closes.
+// and idle. Type to filter agents by name, and to search the transcripts of
+// every Claude Code, Codex and OpenCode agent for the text (search.py).
+// ↑/↓ and Enter jump to the agent, Esc closes.
 
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
@@ -14,7 +14,7 @@ const SECTIONS = [
   ["working", "Working"],
   ["idle", "Idle"],
 ];
-const ROLE = { you: "you", claude: "claude", tool: "tool", result: "output" };
+const ROLE = { you: "you", claude: "claude", codex: "codex", opencode: "opencode", tool: "tool", result: "output" };
 const H = { head: 28, agent: 34, hit: 56, note: 30 };
 const LIST_MAX = 460;
 
@@ -341,6 +341,6 @@ export default class AgentSearch extends View {
             }))
           .children(rows.map((r, i) => (visible(i) ? place(this.row(t, r, r === sel), i) : null)).filter(Boolean)),
       )
-      .child(div().text_size(11).text_color(t.dim).child("↑↓ to move · Enter to jump · searches the Claude Code transcripts of every agent, on every connected machine"));
+      .child(div().text_size(11).text_color(t.dim).child("↑↓ to move · Enter to jump · searches Claude Code, Codex and OpenCode transcripts on every connected machine"));
   }
 }
